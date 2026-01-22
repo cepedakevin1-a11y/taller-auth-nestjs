@@ -19,12 +19,12 @@ export class AuthController {
   }
 
   @UseGuards(JwtAuthGuard)
-  @Get('protected')
-  getProtected(@Request() req) {
+  @Get('profile')
+  getProfile(@Request() req) {
     return {
-      message: `¡Hola ${req.user.nombre}! Esta es una ruta protegida.`,
-      timestamp: new Date().toISOString(),
-      userId: req.user.userId,
+      nombre: req.user.nombre,
+      email: req.user.email,
+      id: req.user.userId,
     };
   }
 }
